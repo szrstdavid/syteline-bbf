@@ -11,6 +11,8 @@ import { syteLineClient } from './syteline/client';
 // 路由
 import customerRouter from './routes/customer.route';
 import vendorRouter from './routes/vendor.route';
+// v2 示例路由（演示 Adapter + DTO 返回）
+import customerV2Router from './routes/customer.v2.route';
 // 后续新增实体在这里 import
 
 const app = express();
@@ -49,6 +51,8 @@ app.get('/health', (_req: Request, res: Response) => {
 // -------------------------------------------------------
 app.use('/api/customers', customerRouter);
 app.use('/api/vendors', vendorRouter);
+// v2 示例路由（演示更友好的前端契约）
+app.use('/api/v2/customers', customerV2Router);
 // 后续新增实体在这里注册：
 // app.use('/api/items', itemRouter);
 // app.use('/api/pos', poRouter);
